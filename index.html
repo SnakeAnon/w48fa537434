@@ -9,7 +9,7 @@ i{display:block;width:84px;height:112px;border:7px solid #e9d9ea;border-radius:4
 <script>(async()=>{const t=document.getElementById("t"),fail=m=>{t.textContent=m};
 const k=location.hash.slice(1);
 if(!/^[\w-]{22}$/.test(k))return fail("Ссылка скопировалась не целиком. Попроси прислать её ещё раз.");
-let buf;try{const r=await fetch("light.bin?v=009a2735");if(!r.ok)throw 0;const rd=r.body.getReader(),all=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;all.push(value);n+=value.length;document.documentElement.style.setProperty("--p",Math.min(1,n/1521173).toFixed(2))}buf=new Uint8Array(await new Blob(all).arrayBuffer())}
+let buf;try{const r=await fetch("light.bin?v=06ef2829");if(!r.ok)throw 0;const rd=r.body.getReader(),all=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;all.push(value);n+=value.length;document.documentElement.style.setProperty("--p",Math.min(1,n/1521173).toFixed(2))}buf=new Uint8Array(await new Blob(all).arrayBuffer())}
 catch{return fail("Не получилось загрузить. Проверь интернет и обнови страницу.")}
 try{const raw=Uint8Array.from(atob(k.replace(/-/g,"+").replace(/_/g,"/")+"=="),c=>c.charCodeAt(0));
 const key=await crypto.subtle.importKey("raw",raw,"AES-GCM",false,["decrypt"]);
